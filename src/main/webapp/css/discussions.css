@@ -1,0 +1,484 @@
+/* ═══════════════════════════════════════════════════════════════
+   discussions.css — CampusVoice Discussions Page Styles
+   Retro-brutalist design system
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────
+   PAGE WRAPPER
+─────────────────────────────────────── */
+.discussions-page {
+  background-color: #FFF5E6;
+  min-height: 100vh;
+  font-family: 'Arial Black', Arial, sans-serif;
+}
+
+/* ───────────────────────────────────────
+   ACTIVE NAV LINK
+─────────────────────────────────────── */
+.active-nav {
+  text-decoration: underline 3px;
+  text-underline-offset: 4px;
+}
+
+/* ───────────────────────────────────────
+   PAGE HEADER
+─────────────────────────────────────── */
+.discussions-header {
+  background-color: #FFF5E6;
+  border-bottom: 3px solid #75192D;
+  padding: 48px 48px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 900;
+  color: #75192D;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: #444;
+  font-weight: 400;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* ───────────────────────────────────────
+   CONTROLS (SEARCH + SORT)
+─────────────────────────────────────── */
+.discussions-controls {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 48px 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* Search Container */
+.search-container {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 240px;
+  border: 2px solid #75192D;
+  background: #fff;
+}
+
+.search-icon {
+  padding: 10px 12px;
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+  color: #75192D;
+  border-right: 2px solid #75192D;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  background: transparent;
+  color: #111;
+}
+
+.search-input::placeholder {
+  color: #999;
+}
+
+/* Sort Controls */
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.sort-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #75192D;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.sort-btn {
+  border: 2px solid #75192D;
+  background: #fff;
+  color: #75192D;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Arial Black', Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.sort-btn:hover {
+  background: #FFF5E6;
+  box-shadow: 3px 3px 0 #75192D;
+}
+
+.sort-btn.active {
+  background: #FFD43B;
+  border-color: #111;
+  color: #111;
+  box-shadow: 3px 3px 0 #111;
+}
+
+/* ───────────────────────────────────────
+   FILTER TABS
+─────────────────────────────────────── */
+.filter-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 48px 0;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  border: 2px solid #75192D;
+  background: #fff;
+  color: #75192D;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Arial Black', Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.filter-btn:hover {
+  background: #FFF5E6;
+  box-shadow: 3px 3px 0 #75192D;
+}
+
+.filter-btn.active {
+  background: #FFD43B;
+  border-color: #111;
+  color: #111;
+  box-shadow: 3px 3px 0 #111;
+}
+
+/* ───────────────────────────────────────
+   FEED SECTION
+─────────────────────────────────────── */
+.feed-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px 64px;
+}
+
+.discussions-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ───────────────────────────────────────
+   FEEDBACK CARD
+─────────────────────────────────────── */
+.feedback-card {
+  border: 2px solid #75192D;
+  padding: 24px;
+  margin-bottom: 16px;
+  background: #fff;
+  position: relative;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.feedback-card:hover {
+  box-shadow: 4px 4px 0 #75192D;
+  transform: translateY(-2px);
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-author {
+  color: #75192D;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: Arial, sans-serif;
+}
+
+.card-category {
+  color: #75192D;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Arial Black', Arial, sans-serif;
+  background: #FFF5E6;
+  border: 1.5px solid #75192D;
+  padding: 2px 8px;
+}
+
+/* Card Body */
+.card-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 8px;
+  line-height: 1.25;
+  font-family: 'Arial Black', Arial, sans-serif;
+}
+
+.card-desc {
+  color: #444;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Card Footer */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+/* Upvote Button */
+.upvote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFD43B;
+  border: 2px solid #111;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-weight: 900;
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 15px;
+  color: #111;
+  transition: box-shadow 0.12s, background 0.15s, color 0.15s;
+  user-select: none;
+}
+
+.upvote-btn:hover {
+  box-shadow: 3px 3px 0 #111;
+}
+
+.upvote-btn.voted {
+  background: #CF3020;
+  color: #fff;
+  border-color: #111;
+}
+
+.upvote-btn.voted:hover {
+  box-shadow: 3px 3px 0 #111;
+}
+
+.upvote-arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.upvote-count {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* Card Meta */
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.card-date {
+  font-size: 12px;
+  color: #888;
+  font-family: Arial, sans-serif;
+}
+
+.card-status {
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Arial Black', Arial, sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.card-status.status-pending {
+  color: #75192D;
+}
+
+.card-status.status-in-progress {
+  color: #F04A23;
+}
+
+.card-status.status-resolved {
+  color: #2d7519;
+}
+
+/* ───────────────────────────────────────
+   EMPTY STATE
+─────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.empty-icon {
+  font-size: 56px;
+  color: #75192D;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.empty-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #75192D;
+  margin: 0;
+  font-family: 'Arial Black', Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.empty-desc {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+  max-width: 400px;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.empty-cta {
+  margin-top: 12px;
+}
+
+/* ───────────────────────────────────────
+   TOAST NOTIFICATION
+─────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: #FFD43B;
+  border: 2px solid #111;
+  color: #111;
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 22px;
+  box-shadow: 4px 4px 0 #111;
+  z-index: 9999;
+  min-width: 220px;
+  max-width: 340px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ───────────────────────────────────────
+   FOOTER (discussions page additions)
+─────────────────────────────────────── */
+.footer {
+  background: #75192D;
+  border-top: 3px solid #111;
+  padding: 40px 48px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 900;
+  color: #FFF5E6;
+  font-family: 'Arial Black', Arial, sans-serif;
+  letter-spacing: -1px;
+}
+
+.footer-logo .dot {
+  color: #CF3020;
+}
+
+.footer-tagline {
+  font-size: 13px;
+  color: #FFD43B;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.footer-link {
+  color: #FFF5E6;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Arial Black', Arial, sans-serif;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.15s;
+}
+
+.footer-link:hover {
+  color: #FFD43B;
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: rgba(255, 245, 230, 0.6);
+  font-family: Arial, sans-serif;
+  margin: 0;
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+  <session-factory>
+    <!-- JDBC Driver & Default URL (credentials are injected from env vars in HibernateUtil) -->
+    <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+    <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/campusvoice?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC</property>
+
+    <!-- MySQL Dialect -->
+    <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+    <!-- Connection Pool Size (built-in minimal pool for local dev) -->
+    <property name="hibernate.connection.pool_size">10</property>
+
+    <!-- SQL Logging for Local Development -->
+    <property name="hibernate.show_sql">true</property>
+    <property name="hibernate.format_sql">true</property>
+
+    <!-- Validate schema against database/setup.sql (never use create-drop) -->
+    <property name="hibernate.hbm2ddl.auto">validate</property>
+
+    <!-- Entity Mappings -->
+    <mapping class="com.campusvoice.model.Feedback"/>
+  </session-factory>
+</hibernate-configuration>

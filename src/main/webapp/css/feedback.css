@@ -1,0 +1,347 @@
+/* =============================================================
+   feedback.css — Styles specific to feedback.html
+   CampusVoice · Retro-Brutalist Design System
+   ============================================================= */
+
+/* ── Page Base ───────────────────────────────────────────────── */
+.feedback-page {
+  background-color: #FFF5E6;
+  min-height: 100vh;
+}
+
+/* ── Demo Notice Banner ──────────────────────────────────────── */
+.demo-notice {
+  background-color: #FFF9C4;
+  border-bottom: 2px solid #FFD43B;
+  color: #75192D;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 10px 20px;
+  text-transform: uppercase;
+}
+
+/* ── Form Container ──────────────────────────────────────────── */
+.feedback-form-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ── Breadcrumb ──────────────────────────────────────────────── */
+.breadcrumb {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #75192D;
+  margin: 0 0 24px;
+  opacity: 0.75;
+}
+
+/* ── Page Title ──────────────────────────────────────────────── */
+.page-title {
+  font-size: clamp(48px, 7vw, 72px);
+  font-weight: 900;
+  color: #75192D;
+  line-height: 1.0;
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* ── Page Subtitle ───────────────────────────────────────────── */
+.page-subtitle {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #CF3020;
+  margin: 0 0 48px;
+  letter-spacing: 0.01em;
+}
+
+/* ── Feedback Form ───────────────────────────────────────────── */
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Form Group ──────────────────────────────────────────────── */
+.form-group {
+  margin-bottom: 28px;
+}
+
+/* ── Form Label ──────────────────────────────────────────────── */
+.form-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+/* ── Form Input, Select, Textarea ────────────────────────────── */
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid #75192D;
+  background-color: #ffffff;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 500;
+  color: #1a1a1a;
+  border-radius: 2px;
+  box-sizing: border-box;
+  transition: outline 0.1s ease, box-shadow 0.1s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #aaa;
+  font-weight: 400;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: 3px solid #FFD43B;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Select arrow */
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2375192D' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+/* ── Textarea ────────────────────────────────────────────────── */
+.form-textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+/* ── Character Counter ───────────────────────────────────────── */
+.char-counter {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #888;
+  text-align: right;
+  margin-top: 6px;
+  letter-spacing: 0.03em;
+}
+
+.char-counter.near-limit {
+  color: #CF3020;
+  font-weight: 800;
+}
+
+/* ── Privacy Notice ──────────────────────────────────────────── */
+.privacy-notice {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: #75192D;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+  letter-spacing: 0.03em;
+}
+
+.privacy-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.privacy-text {
+  line-height: 1.4;
+}
+
+/* ── Submit Button ───────────────────────────────────────────── */
+.btn-submit {
+  display: block;
+  width: 100%;
+  background-color: #FFD43B;
+  color: #000000;
+  font-weight: 900;
+  font-family: inherit;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0 #000000;
+  padding: 20px 24px;
+  cursor: pointer;
+  border-radius: 2px;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  line-height: 1.2;
+}
+
+.btn-submit:hover,
+.btn-submit:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 7px 7px 0 #000000;
+  outline: none;
+}
+
+.btn-submit:active {
+  transform: translateY(1px);
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.form-submit-group {
+  margin-bottom: 0;
+}
+
+/* ── Error States ────────────────────────────────────────────── */
+.form-input.is-error,
+.form-select.is-error,
+.form-textarea.is-error {
+  border-color: #d32f2f;
+  background-color: #fff5f5;
+}
+
+.form-error {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #d32f2f;
+  margin-top: 6px;
+  min-height: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+/* ── Success Message ─────────────────────────────────────────── */
+.success-msg {
+  display: none;
+  background-color: #75192D;
+  color: #FFF5E6;
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 #000;
+  border-radius: 2px;
+  margin-bottom: 48px;
+  overflow: hidden;
+}
+
+.success-msg.is-visible {
+  display: block;
+}
+
+.success-inner {
+  padding: 48px 40px;
+  text-align: center;
+}
+
+.success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  background-color: #4caf50;
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 900;
+  border-radius: 50%;
+  border: 3px solid #000;
+  margin: 0 auto 24px;
+  line-height: 1;
+}
+
+.success-heading {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #FFD43B;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.success-text {
+  font-size: 1rem;
+  color: #FFF5E6;
+  margin: 0 0 32px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.success-btn {
+  display: inline-block;
+  width: auto;
+}
+
+/* ── Footer (feedback page variant) ─────────────────────────── */
+.footer {
+  background-color: #75192D;
+  color: #FFF5E6;
+  padding: 40px 24px;
+  border-top: 3px solid #000;
+}
+
+.footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-logo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #FFF5E6;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
+  color: #FFF5E6;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.footer-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FFD43B;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: #FFF5E6;
+  opacity: 0.5;
+  margin: 8px 0 0;
+}

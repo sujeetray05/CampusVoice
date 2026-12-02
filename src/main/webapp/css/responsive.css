@@ -1,0 +1,858 @@
+/* ==========================================================================
+   CampusVoice — Responsive Stylesheet
+   Covers: index.html, feedback.html, discussions.html
+   Breakpoints: 1024px | 768px | 480px
+   ========================================================================== */
+
+/* ==========================================================================
+   TABLET  — max-width: 1024px
+   ========================================================================== */
+@media (max-width: 1024px) {
+
+  /* Typography scale down */
+  :root {
+    --text-hero: clamp(2.75rem, 6vw, 4rem);
+    --navbar-height: 68px;
+    --section-pad-y: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  /* ── Navbar ── */
+  .nav-links__link {
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
+  }
+
+  /* ── Hero ── */
+  .hero__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    padding-block: 4rem;
+  }
+
+  .hero__visual {
+    min-height: 340px;
+  }
+
+  .speech-bubble {
+    max-width: 240px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .speech-bubble__text {
+    font-size: 1.1rem;
+  }
+
+  .speech-bubble--1 {
+    top: 8%;
+    right: 0;
+  }
+
+  .speech-bubble--2 {
+    bottom: 4%;
+    left: 0;
+  }
+
+  /* ── Stats bar ── */
+  .stats-bar__number {
+    font-size: 2rem;
+  }
+
+  .stats-bar__item {
+    padding: 1rem 1.5rem;
+  }
+
+  /* ── Steps grid ── */
+  .steps-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  /* ── Categories ── */
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* ── About ── */
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about__visual {
+    text-align: center;
+  }
+
+  /* ── FAQ ── */
+  .faq__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ── Footer ── */
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  /* ── Feedback layout ── */
+  .feedback-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .feedback-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  /* ── Discussions layout ── */
+  .discussions-layout {
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   MOBILE-LANDSCAPE  — max-width: 768px
+   ========================================================================== */
+@media (max-width: 768px) {
+
+  :root {
+    --text-hero: clamp(2.25rem, 8vw, 3.5rem);
+    --navbar-height: 64px;
+    --section-pad-y: 2.5rem;
+    --container-pad: 1.25rem;
+  }
+
+  /* ── Navbar: show hamburger, hide link list ── */
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-hamburger {
+    display: flex;
+  }
+
+  /* Hamburger open state */
+  .nav-hamburger.is-active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .nav-hamburger.is-active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .nav-hamburger.is-active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* ── Hero: stack vertically ── */
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-block: 3rem;
+  }
+
+  .hero__content {
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .hero__eyebrow {
+    justify-content: center;
+  }
+
+  .hero__headline-line {
+    text-align: center;
+  }
+
+  .hero__body {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  /* Bubbles: horizontal row on mobile-landscape */
+  .hero__visual {
+    min-height: 220px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .speech-bubble {
+    position: relative;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    max-width: 190px;
+    padding: 1rem 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .speech-bubble--1 {
+    transform: rotate(-3deg);
+  }
+
+  .speech-bubble--2 {
+    transform: rotate(4deg);
+  }
+
+  .speech-bubble__text {
+    font-size: 1rem;
+  }
+
+  /* ── Stats bar: scroll horizontally ── */
+  .stats-bar__grid {
+    grid-template-columns: repeat(3, minmax(160px, 1fr));
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .stats-bar__grid::-webkit-scrollbar { display: none; }
+
+  .stats-bar__item {
+    padding: 1.25rem 1.5rem;
+    border-right: 2px solid rgba(255,255,255,0.15);
+    min-width: 160px;
+  }
+
+  /* ── Steps grid: 1-col ── */
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* ── Categories grid: 2-col ── */
+  .categories-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  /* ── About: single column ── */
+  .about__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .about__badge {
+    display: block;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  /* ── Section headers ── */
+  .section__title {
+    font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+  }
+
+  /* ── CTA section ── */
+  .cta-section__title {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+  }
+
+  /* ── Footer ── */
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* ── Page header (feedback / discussions) ── */
+  .page-header {
+    padding: 3rem 0 2rem;
+  }
+
+  .page-header__title {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+  }
+
+  /* ── Feedback layout: 1-col ── */
+  .feedback-layout {
+    grid-template-columns: 1fr;
+    padding-block: 2rem;
+  }
+
+  .feedback-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* ── Discussions layout: filters collapse ── */
+  .discussions-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .discussions-filters {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .discussions-filters::-webkit-scrollbar { display: none; }
+
+  .filter-panel {
+    min-width: 200px;
+    flex-shrink: 0;
+  }
+
+  /* Discussion cards */
+  .discussion-card__title {
+    font-size: 1.1rem;
+  }
+
+  .discussion-card__header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .discussion-card__footer {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* ── Buttons ── */
+  .btn-lg {
+    padding: 0.875rem 1.75rem;
+    font-size: 0.9rem;
+  }
+
+  /* ── FAQ grid: 1-col ── */
+  .faq__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   MOBILE-PORTRAIT  — max-width: 480px
+   ========================================================================== */
+@media (max-width: 480px) {
+
+  :root {
+    --text-hero: clamp(2rem, 10vw, 3rem);
+    --navbar-height: 60px;
+    --section-pad-y: 2rem;
+    --container-pad: 1rem;
+  }
+
+  /* ── Navbar ── */
+  .navbar {
+    height: var(--navbar-height);
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+  }
+
+  /* ── Hero text ── */
+  .hero__inner {
+    padding-block: 2.5rem;
+    gap: 2rem;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hero__headline-line {
+    letter-spacing: -0.025em;
+  }
+
+  .hero__body {
+    font-size: 1rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── Bubbles: stacked vertically ── */
+  .hero__visual {
+    min-height: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 0;
+  }
+
+  .speech-bubble {
+    max-width: 260px;
+    width: 100%;
+  }
+
+  .speech-bubble--1 {
+    transform: rotate(-2deg);
+  }
+
+  .speech-bubble--2 {
+    transform: rotate(2deg);
+  }
+
+  /* Restyle tails for stacked bubbles */
+  .speech-bubble--1::after,
+  .speech-bubble--1::before {
+    display: none;
+  }
+
+  .speech-bubble--2::after,
+  .speech-bubble--2::before {
+    display: none;
+  }
+
+  /* ── Stats bar: single column ── */
+  .stats-bar__grid {
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+  }
+
+  .stats-bar__item {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    min-width: auto;
+    padding: 1rem var(--container-pad);
+  }
+
+  .stats-bar__item:last-child {
+    border-bottom: none;
+  }
+
+  .stats-bar__number {
+    font-size: 2.25rem;
+  }
+
+  /* ── Categories: 1-col ── */
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ── Section header ── */
+  .section__title {
+    font-size: clamp(1.5rem, 7vw, 2.25rem);
+  }
+
+  .section__subtitle {
+    font-size: 0.9375rem;
+  }
+
+  /* ── Step cards ── */
+  .step-card {
+    padding: 1.5rem;
+  }
+
+  .step-card__number {
+    font-size: 2.25rem;
+  }
+
+  /* ── About ── */
+  .about__badge {
+    font-size: 1.375rem;
+    padding: 1.25rem 1.5rem;
+    max-width: 100%;
+    transform: rotate(-1deg);
+  }
+
+  .about__accent {
+    position: static;
+    transform: none;
+    margin-top: 1rem;
+    display: inline-block;
+  }
+
+  /* ── FAQ ── */
+  .faq__question {
+    font-size: 0.8rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .faq__answer {
+    padding: 1rem 1.25rem;
+  }
+
+  /* ── CTA section ── */
+  .cta-section {
+    padding-block: 3rem;
+  }
+
+  .cta-section__title {
+    font-size: clamp(1.75rem, 9vw, 2.75rem);
+  }
+
+  .cta-section__actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 300px;
+    margin-inline: auto;
+  }
+
+  .cta-section__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── Footer ── */
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    padding: 2.5rem 0 1.75rem;
+  }
+
+  .page-header__title {
+    font-size: clamp(1.75rem, 8.5vw, 2.75rem);
+  }
+
+  /* ── Feedback form ── */
+  .feedback-layout {
+    padding-block: 1.75rem;
+  }
+
+  .form-group {
+    gap: 0.35rem;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 1rem; /* Prevent iOS zoom */
+  }
+
+  .tag-group {
+    gap: 0.35rem;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.65rem;
+  }
+
+  /* ── Discussions ── */
+  .discussions-layout {
+    padding-block: 1.5rem;
+  }
+
+  .discussions-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .discussion-card {
+    padding: 1.25rem;
+  }
+
+  .discussion-card__title {
+    font-size: 1rem;
+  }
+
+  .discussion-card__meta {
+    gap: 0.5rem;
+  }
+
+  .discussion-card__footer {
+    gap: 0.5rem;
+  }
+
+  .discussion-card__vote-btn {
+    padding: 0.25rem 0.65rem;
+  }
+
+  /* ── Nav drawer ── */
+  .nav-drawer {
+    padding: 1.5rem var(--container-pad);
+    gap: 0.5rem;
+  }
+
+  .nav-drawer .nav-links__link {
+    font-size: 1.1rem;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  .btn-lg {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  /* ── Sidebar cards ── */
+  .sidebar-card {
+    padding: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   PRINT — minimal print styles
+   ========================================================================== */
+@media print {
+  .navbar,
+  .nav-drawer,
+  .hero__visual,
+  .cta-section,
+  .footer,
+  .btn,
+  .scroll-indicator {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    color: #000;
+    background: #fff;
+  }
+
+  .hero {
+    min-height: auto;
+    background: none;
+    color: #000;
+    padding: 1cm 0;
+  }
+
+  .hero__headline-line--yellow {
+    color: #000;
+    -webkit-text-stroke: none;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+  }
+}
+
+
+/* ==========================================================================
+   INDEX / SHARED RESPONSIVE OVERRIDES (matching actual HTML class names)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 32px;
+  }
+
+  .hiw-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  /* Navbar: collapse desktop links, show hamburger */
+  .nav-container .nav-links,
+  .nav-container .btn-nav {
+    display: none;
+  }
+
+  .nav-inner .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--color-yellow, #FFD43B);
+    border-bottom: 3px solid var(--color-black, #171717);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 24px 24px;
+    gap: 12px;
+    z-index: 999;
+  }
+
+  .nav-inner .nav-links.is-open,
+  .nav-inner .nav-links.nav-open {
+    display: flex;
+  }
+
+  .nav-inner .nav-sep {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Hero stacks cleanly */
+  .hero {
+    padding: 48px 20px 56px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-content,
+  .hero-bubbles {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-bubbles {
+    min-height: auto;
+    padding: 12px 0;
+    gap: 18px;
+  }
+
+  .bubble-cream {
+    transform: rotate(-2deg) translateX(0);
+    max-width: 300px;
+  }
+
+  .bubble-yellow {
+    transform: rotate(2deg) translate(0, 0);
+    max-width: 300px;
+  }
+
+  /* Steps bar stacks */
+  .steps-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .step-divider {
+    display: none;
+  }
+
+  /* How It Works stacks */
+  .hiw-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* About stats stack */
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+
+  /* Discussions controls */
+  .discussions-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-container {
+    width: 100%;
+  }
+
+  .sort-controls {
+    justify-content: flex-start;
+  }
+
+  .filter-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container,
+  .nav-inner {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 36px 16px 44px;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.1rem, 9.5vw, 2.5rem);
+    word-break: break-word;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .btn-primary,
+  .hero .btn-outline {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .bubble {
+    padding: 18px 20px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .bubble-text {
+    font-size: 1.25rem;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-inner {
+    padding: 48px 16px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

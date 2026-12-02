@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speak Up — CampusVoice</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/feedback.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="feedback-page">
+
+  <!-- DEMO NOTICE BANNER
+  <div class="demo-notice" role="status" aria-live="polite">
+    ⚡ FRONTEND DEMO — Submissions are stored locally until the backend is connected.
+  </div> -->
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="CampusVoice home">
+        campusvoice<span class="dot" style="color:#CF3020">.</span>
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-menu" role="list">
+        <li><a href="discussions.html" class="nav-link">EXPLORE</a></li>
+        <li class="nav-sep" aria-hidden="true">·</li>
+        <li><a href="index.html#about" class="nav-link">ABOUT</a></li>
+        <li class="nav-sep" aria-hidden="true">·</li>
+        <li><a href="index.html#how-it-works" class="nav-link">HOW IT WORKS</a></li>
+        <li class="nav-sep" aria-hidden="true">·</li>
+        <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+        <li>
+          <a href="feedback.html" class="btn btn-primary nav-cta" aria-label="Raise your voice — go to feedback form">
+            RAISE YOUR VOICE ↗
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    <div class="feedback-form-container">
+
+      <!-- BREADCRUMB -->
+      <p class="breadcrumb" aria-label="Breadcrumb">CAMPUSVOICE. / SPEAK UP</p>
+
+      <!-- PAGE HEADING -->
+      <h1 class="page-title">YOUR VOICE STARTS HERE.</h1>
+      <p class="page-subtitle">Speak freely. Stay anonymous. Make a difference.</p>
+
+      <!-- SUCCESS MESSAGE (hidden by default) -->
+      <div class="success-msg" id="successMsg" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="success-inner">
+          <span class="success-icon" aria-hidden="true">✓</span>
+          <h2 class="success-heading">Feedback Submitted!</h2>
+          <p class="success-text">Your voice has been heard. Thank you for speaking up — it matters. (Frontend demo: saved locally in your browser.)</p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a href="discussions.html" class="btn btn-submit success-btn">EXPLORE DISCUSSIONS ↗</a>
+            <button type="button" id="submitAnotherBtn" class="btn btn-outline" style="background:#FFF5E6; color:#171717; border:3px solid #171717; padding:14px 22px; font-weight:800; cursor:pointer;">SUBMIT ANOTHER</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEEDBACK FORM -->
+      <form id="feedbackForm" class="feedback-form" novalidate aria-label="Anonymous feedback form">
+
+        <!-- FEEDBACK TITLE -->
+        <div class="form-group">
+          <label class="form-label" for="feedbackTitle">FEEDBACK TITLE</label>
+          <input
+            class="form-input"
+            type="text"
+            id="feedbackTitle"
+            name="feedbackTitle"
+            placeholder="Give your concern a title..."
+            maxlength="120"
+            autocomplete="off"
+            aria-required="true"
+            aria-describedby="titleError"
+          />
+          <p class="form-error" id="titleError" role="alert" aria-live="polite"></p>
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="form-group">
+          <label class="form-label" for="feedbackCategory">CATEGORY</label>
+          <select
+            class="form-select"
+            id="feedbackCategory"
+            name="feedbackCategory"
+            aria-required="true"
+            aria-describedby="categoryError"
+          >
+            <option value="">Select a category</option>
+            <option value="hostel">Hostel</option>
+            <option value="mess-food">Mess Food</option>
+            <option value="academics">Academics</option>
+            <option value="wifi">Wi-Fi</option>
+            <option value="campus-facilities">Campus Facilities</option>
+            <option value="placement">Placement</option>
+            <option value="suggestions">Suggestions</option>
+            <option value="other">Other</option>
+          </select>
+          <p class="form-error" id="categoryError" role="alert" aria-live="polite"></p>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="form-group">
+          <label class="form-label" for="feedbackDescription">DESCRIPTION</label>
+          <textarea
+            class="form-textarea"
+            id="feedbackDescription"
+            name="feedbackDescription"
+            placeholder="What's on your mind?"
+            rows="6"
+            maxlength="500"
+            aria-required="true"
+            aria-describedby="descriptionError charCounter"
+          ></textarea>
+          <div class="char-counter" id="charCounter" aria-live="polite" aria-atomic="true">
+            <span id="charCount">0</span> / 500 characters
+          </div>
+          <p class="form-error" id="descriptionError" role="alert" aria-live="polite"></p>
+        </div>
+
+        <!-- PRIVACY NOTICE -->
+        <div class="privacy-notice" aria-label="Privacy notice">
+          <span class="privacy-icon" aria-hidden="true">⊘</span>
+          <span class="privacy-text">No name or email required. Please do not include personal information, private details, or abusive content.</span>
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <div class="form-group form-submit-group">
+          <button type="submit" class="btn btn-submit" aria-label="Submit feedback anonymously">
+            SUBMIT ANONYMOUSLY ↗
+          </button>
+        </div>
+
+      </form>
+      <!-- END FORM -->
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo" aria-label="CampusVoice home">
+        campusvoice<span class="dot" style="color:#CF3020">.</span>
+      </a>
+      <p class="footer-tagline">Built by students. For students.</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="discussions.html" class="footer-link">Explore</a>
+        <a href="index.html#about" class="footer-link">About</a>
+        <a href="index.html#faq" class="footer-link">FAQ</a>
+        <a href="feedback.html" class="footer-link">Raise Your Voice</a>
+      </nav>
+      <p class="footer-copy">© 2024 CampusVoice. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# ============================================================
+# CampusVoice — .gitignore
+# Java Maven + Frontend (HTML/CSS/JS)
+# ============================================================
+
+# ----- Maven build output ----------------------------------
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# ----- IDE — IntelliJ IDEA ---------------------------------
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ----- IDE — VS Code ---------------------------------------
+.vscode/
+
+# ----- IDE — Eclipse ---------------------------------------
+.classpath
+.project
+.settings/
+bin/
+
+# ----- macOS -----------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ----- Node / npm (not used, but just in case) -------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ----- Logs ------------------------------------------------
+*.log
+logs/
+
+# ----- Environment / secrets -------------------------------
+.env
+.env.*
+*.properties.local
+
+# ----- Miscellaneous ---------------------------------------
+*.tmp
+*.swp
+*.bak
+Thumbs.db

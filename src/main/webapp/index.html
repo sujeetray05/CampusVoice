@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CampusVoice — A platform for students to speak up, share ideas, and make campus life better. Anonymously." />
+  <title>CampusVoice — Your Campus. Your Voice. Your Change.</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <nav class="nav-container" aria-label="Main navigation">
+
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo" aria-label="CampusVoice home">
+        campusvoice<span class="dot">.</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav-links" role="list">
+        <li><a href="discussions.html" class="nav-link">EXPLORE</a></li>
+        <li class="nav-sep" aria-hidden="true">·</li>
+        <li><a href="#about" class="nav-link">ABOUT</a></li>
+        <li class="nav-sep" aria-hidden="true">·</li>
+        <li><a href="#how-it-works" class="nav-link">HOW IT WORKS</a></li>
+        <li class="nav-sep" aria-hidden="true">·</li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+
+      <!-- CTA button -->
+      <a href="feedback.html" class="btn btn-nav" aria-label="Raise your voice — go to feedback page">
+        RAISE YOUR VOICE ↗
+      </a>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="discussions.html" class="mobile-nav-link">EXPLORE</a></li>
+        <li><a href="#about" class="mobile-nav-link">ABOUT</a></li>
+        <li><a href="#how-it-works" class="mobile-nav-link">HOW IT WORKS</a></li>
+        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+        <li>
+          <a href="feedback.html" class="btn btn-nav mobile-cta" aria-label="Raise your voice — go to feedback page">
+            RAISE YOUR VOICE ↗
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════ -->
+    <section class="hero" aria-label="Hero — CampusVoice introduction">
+      <div class="hero-inner">
+
+        <!-- Left: Text content -->
+        <div class="hero-content">
+          <p class="hero-eyebrow">BUILT BY STUDENTS. FOR STUDENTS.</p>
+
+          <h1 class="hero-headline">
+            <span class="line-cream">YOUR CAMPUS.</span>
+            <span class="line-yellow">YOUR VOICE.</span>
+            <span class="line-cream">YOUR CHANGE.</span>
+          </h1>
+
+          <p class="hero-sub">
+            A space to speak up, share ideas and make campus life better.<br>
+            No names. No hesitation. Just meaningful conversations.
+          </p>
+
+          <div class="hero-actions">
+            <a href="feedback.html" class="btn btn-primary" aria-label="Raise your voice — go to feedback page">
+              RAISE YOUR VOICE ↗
+            </a>
+            <a href="discussions.html" class="btn btn-outline" aria-label="Explore ongoing campus discussions">
+              EXPLORE DISCUSSIONS
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Speech bubbles -->
+        <div class="hero-bubbles" aria-hidden="true">
+          <div class="bubble bubble-cream">
+            <p class="bubble-text">Better facilities.<br>Better campus.</p>
+          </div>
+          <div class="bubble bubble-yellow">
+            <p class="bubble-text">Every voice<br>matters.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         STEPS BAR
+    ═══════════════════════════════════════ -->
+    <section class="steps-bar" aria-label="Three steps: Speak up, Stand together, See change">
+      <div class="steps-inner">
+
+        <div class="step-item">
+          <span class="step-number">01</span>
+          <span class="step-label">Speak up</span>
+        </div>
+
+        <div class="step-divider" aria-hidden="true">/</div>
+
+        <div class="step-item">
+          <span class="step-number">02</span>
+          <span class="step-label">Stand together</span>
+        </div>
+
+        <div class="step-divider" aria-hidden="true">/</div>
+
+        <div class="step-item">
+          <span class="step-number">03</span>
+          <span class="step-label">See change</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         CONNECTIONS BANNER
+    ═══════════════════════════════════════ -->
+    <section class="connections-banner" aria-label="Make real connections">
+      <p class="connections-text">MAKE REAL CONNECTIONS</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         HOW IT WORKS
+    ═══════════════════════════════════════ -->
+    <section class="how-it-works" id="how-it-works" aria-label="How CampusVoice works">
+      <div class="section-inner">
+
+        <header class="section-header">
+          <h2 class="section-title">HOW IT WORKS</h2>
+          <p class="section-subtitle">Three simple steps to make your campus better.</p>
+        </header>
+
+        <div class="hiw-cards">
+
+          <article class="hiw-card">
+            <span class="hiw-number">01</span>
+            <h3 class="hiw-card-title">Share Anonymously</h3>
+            <p class="hiw-card-desc">
+              Submit your feedback, complaint, or idea without revealing your identity.
+              We keep your privacy protected so you can speak freely.
+            </p>
+          </article>
+
+          <article class="hiw-card">
+            <span class="hiw-number">02</span>
+            <h3 class="hiw-card-title">Support Others</h3>
+            <p class="hiw-card-desc">
+              Upvote concerns raised by fellow students to show solidarity.
+              When more people stand together, the message is louder.
+            </p>
+          </article>
+
+          <article class="hiw-card">
+            <span class="hiw-number">03</span>
+            <h3 class="hiw-card-title">Follow Progress</h3>
+            <p class="hiw-card-desc">
+              Track the status of raised issues and see real outcomes.
+              Your campus, improved — one conversation at a time.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         CATEGORIES / EXPLORE
+    ═══════════════════════════════════════ -->
+    <section class="categories" id="explore" aria-label="Browse discussion categories">
+      <div class="section-inner">
+
+        <header class="section-header">
+          <h2 class="section-title">EXPLORE CATEGORIES</h2>
+          <p class="section-subtitle">Pick a topic and dive into the conversation.</p>
+        </header>
+
+        <div class="categories-grid">
+
+          <a href="discussions.html?category=hostel" class="category-card" aria-label="Browse Hostel discussions">
+            <span class="category-icon" aria-hidden="true">🏠</span>
+            <span class="category-name">Hostel</span>
+          </a>
+
+          <a href="discussions.html?category=mess-food" class="category-card" aria-label="Browse Mess Food discussions">
+            <span class="category-icon" aria-hidden="true">🍽️</span>
+            <span class="category-name">Mess Food</span>
+          </a>
+
+          <a href="discussions.html?category=academics" class="category-card" aria-label="Browse Academics discussions">
+            <span class="category-icon" aria-hidden="true">📚</span>
+            <span class="category-name">Academics</span>
+          </a>
+
+          <a href="discussions.html?category=wifi" class="category-card" aria-label="Browse Wi-Fi discussions">
+            <span class="category-icon" aria-hidden="true">📶</span>
+            <span class="category-name">Wi-Fi</span>
+          </a>
+
+          <a href="discussions.html?category=campus-facilities" class="category-card" aria-label="Browse Campus Facilities discussions">
+            <span class="category-icon" aria-hidden="true">🏛️</span>
+            <span class="category-name">Campus Facilities</span>
+          </a>
+
+          <a href="discussions.html?category=placement" class="category-card" aria-label="Browse Placement discussions">
+            <span class="category-icon" aria-hidden="true">💼</span>
+            <span class="category-name">Placement</span>
+          </a>
+
+          <a href="discussions.html?category=suggestions" class="category-card" aria-label="Browse Suggestions discussions">
+            <span class="category-icon" aria-hidden="true">💡</span>
+            <span class="category-name">Suggestions</span>
+          </a>
+
+          <a href="discussions.html?category=other" class="category-card" aria-label="Browse Other discussions">
+            <span class="category-icon" aria-hidden="true">📌</span>
+            <span class="category-name">Other</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         ABOUT
+    ═══════════════════════════════════════ -->
+    <section class="about" id="about" aria-label="About CampusVoice">
+      <div class="section-inner about-inner">
+
+        <div class="about-text">
+          <header class="section-header about-header">
+            <h2 class="section-title">ABOUT CAMPUSVOICE</h2>
+          </header>
+
+          <p class="about-body">
+            CampusVoice was born from a simple belief: every student deserves to be heard.
+            Too often, genuine campus concerns go unnoticed — not because students don't care,
+            but because there's no safe, effective space to raise them.
+          </p>
+          <p class="about-body">
+            We built this platform to change that. CampusVoice gives you an anonymous,
+            student-first space to share feedback, report issues, and suggest improvements.
+            No gatekeeping. No judgment. Just your honest voice, amplified.
+          </p>
+
+          <div class="about-mission">
+            <h3 class="about-mission-title">Our Mission</h3>
+            <p class="about-body">
+              To empower every student to participate in shaping their campus experience —
+              fostering transparency, accountability, and a stronger sense of community.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Voices Raised</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">8</span>
+            <span class="stat-label">Categories</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Anonymous</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         FAQ
+    ═══════════════════════════════════════ -->
+    <section class="faq" id="faq" aria-label="Frequently asked questions">
+      <div class="section-inner">
+
+        <header class="section-header">
+          <h2 class="section-title">FAQ</h2>
+          <p class="section-subtitle">Got questions? We've got answers.</p>
+        </header>
+
+        <div class="faq-list" role="list">
+
+          <article class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-1"
+              id="faq-btn-1"
+            >
+              <span class="faq-question-text">Is my identity really anonymous?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-1"
+              role="region"
+              aria-labelledby="faq-btn-1"
+              hidden
+            >
+              <p>
+                Yes — completely. CampusVoice does not collect your name, student ID, or any
+                personally identifiable information when you submit feedback. Your post is
+                stored without any link to your identity.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-2"
+              id="faq-btn-2"
+            >
+              <span class="faq-question-text">How does CampusVoice actually work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-2"
+              role="region"
+              aria-labelledby="faq-btn-2"
+              hidden
+            >
+              <p>
+                Students submit feedback or ideas via the Raise Your Voice form. Each submission
+                is categorised, displayed publicly on the Discussions page, and other students
+                can upvote to show support. High-priority issues are escalated to campus
+                administration.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-3"
+              id="faq-btn-3"
+            >
+              <span class="faq-question-text">Who can see my feedback?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-3"
+              role="region"
+              aria-labelledby="faq-btn-3"
+              hidden
+            >
+              <p>
+                All feedback is visible to fellow students on the Discussions page — but
+                without any author information. Campus administrators can view aggregated
+                reports to understand trends and act on common concerns.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-4"
+              id="faq-btn-4"
+            >
+              <span class="faq-question-text">Is there any moderation?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-4"
+              role="region"
+              aria-labelledby="faq-btn-4"
+              hidden
+            >
+              <p>
+                Yes. All submissions pass through a basic content filter before going live.
+                Posts containing hate speech, personal attacks, or inappropriate content are
+                flagged for review. CampusVoice is a respectful space — keep it constructive.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-5"
+              id="faq-btn-5"
+            >
+              <span class="faq-question-text">What technology powers CampusVoice?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-5"
+              role="region"
+              aria-labelledby="faq-btn-5"
+              hidden
+            >
+              <p>
+                CampusVoice runs on a Java Servlet backend (Jakarta EE), with a lightweight
+                vanilla HTML/CSS/JS frontend. Data is stored in a relational database.
+                No frameworks — just clean, fast, student-built code.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item" role="listitem">
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-6"
+              id="faq-btn-6"
+            >
+              <span class="faq-question-text">Can I track the status of my feedback?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="faq-answer"
+              id="faq-answer-6"
+              role="region"
+              aria-labelledby="faq-btn-6"
+              hidden
+            >
+              <p>
+                Each discussion on the Explore page shows a status badge — Open, In Review,
+                or Resolved. You can filter discussions by status to see which issues are
+                being acted upon and which have already been resolved.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo" aria-label="CampusVoice home">
+          campusvoice<span class="dot">.</span>
+        </a>
+        <p class="footer-tagline">Your campus. Your voice. Your change.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul class="footer-nav-links" role="list">
+          <li><a href="discussions.html" class="footer-link">Explore</a></li>
+          <li><a href="#about" class="footer-link">About</a></li>
+          <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
+          <li><a href="#faq" class="footer-link">FAQ</a></li>
+          <li><a href="feedback.html" class="footer-link">Raise Your Voice</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; 2024 CampusVoice. Built by students, for students.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
