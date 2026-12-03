@@ -14,6 +14,8 @@ RUN mvn clean package
 # Stage 2: Run application
 FROM tomcat:10.1-jdk25-temurin
 
+RUN sed -i 's/port="8005"/port="-1"/' /usr/local/tomcat/conf/server.xml
+
 RUN rm -rf /usr/local/tomcat/webapps/*
 
 COPY --from=build /app/target/CampusVoice.war /usr/local/tomcat/webapps/CampusVoice.war
