@@ -1,5 +1,11 @@
 package com.campusvoice.servlet;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import com.campusvoice.dao.FeedbackDAO;
 import com.campusvoice.model.Feedback;
 import com.campusvoice.util.JsonUtil;
@@ -7,16 +13,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
+
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
 /**
  * Servlet handling:
@@ -171,3 +172,18 @@ public class FeedbackServlet extends HttpServlet {
         return el.getAsString();
     }
 }
+
+// @Override 
+
+// protected void DELETE(HttpServletRequest req, HttpServletResponse resp throws IOException{
+         
+//     try{
+//          String idParam=req.getParameter("id");
+
+//          if(idParam ==null || idParam.isBlank()){
+//                JsonUtil.sendError(resp,  HttpServletResponse.SC_BAD_REQUEST, "Feedback ID is Required");
+//          }
+//     }
+
+
+// }

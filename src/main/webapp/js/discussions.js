@@ -294,6 +294,14 @@
           loadDiscussions();
         }, 300);
       });
+
+      // Keyboard shortcut: Cmd+K / Ctrl+K to focus search
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
     }
   }
 

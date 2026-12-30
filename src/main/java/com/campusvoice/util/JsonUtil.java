@@ -1,13 +1,5 @@
 package com.campusvoice.util;
 
-import com.campusvoice.model.Feedback;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonPrimitive;
-import com.google.gson.JsonSerializer;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -15,6 +7,15 @@ import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+
+import com.campusvoice.model.Feedback;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.JsonSerializer;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Shared JSON, request-reading, and category-validation helpers for Servlets.
@@ -38,6 +39,7 @@ public final class JsonUtil {
             Map.entry("campus facilities", "Campus Facilities"),
             Map.entry("placement", "Placement"),
             Map.entry("suggestions", "Suggestions"),
+            Map.entry("last", "Last"),
             Map.entry("other", "Other")
     );
 

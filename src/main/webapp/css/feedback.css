@@ -5,15 +5,15 @@
 
 /* ── Page Base ───────────────────────────────────────────────── */
 .feedback-page {
-  background-color: #FFF5E6;
+  background-color: #08090f;
   min-height: 100vh;
 }
 
 /* ── Demo Notice Banner ──────────────────────────────────────── */
 .demo-notice {
   background-color: #FFF9C4;
-  border-bottom: 2px solid #FFD43B;
-  color: #75192D;
+  border-bottom: 2px solid #5e6ad2;
+  color: #1e2238;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -35,7 +35,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #75192D;
+  color: #1e2238;
   margin: 0 0 24px;
   opacity: 0.75;
 }
@@ -44,7 +44,7 @@
 .page-title {
   font-size: clamp(48px, 7vw, 72px);
   font-weight: 900;
-  color: #75192D;
+  color: #1e2238;
   line-height: 1.0;
   margin: 0 0 16px;
   letter-spacing: -0.02em;
@@ -55,7 +55,7 @@
 .page-subtitle {
   font-size: 1.15rem;
   font-weight: 600;
-  color: #CF3020;
+  color: #4f6ef7;
   margin: 0 0 48px;
   letter-spacing: 0.01em;
 }
@@ -89,8 +89,8 @@
 .form-textarea {
   width: 100%;
   padding: 16px;
-  border: 2px solid #75192D;
-  background-color: #ffffff;
+  border: 2px solid #1e2238;
+  background-color: #111322;
   font-size: 16px;
   font-family: inherit;
   font-weight: 500;
@@ -111,7 +111,7 @@
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
-  outline: 3px solid #FFD43B;
+  outline: 3px solid #5e6ad2;
   outline-offset: 2px;
   box-shadow: none;
 }
@@ -135,14 +135,14 @@
 .char-counter {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #888;
+  color: #6b7280;
   text-align: right;
   margin-top: 6px;
   letter-spacing: 0.03em;
 }
 
 .char-counter.near-limit {
-  color: #CF3020;
+  color: #4f6ef7;
   font-weight: 800;
 }
 
@@ -152,7 +152,7 @@
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  color: #75192D;
+  color: #1e2238;
   font-size: 0.85rem;
   font-weight: 700;
   margin-bottom: 28px;
@@ -173,7 +173,7 @@
 .btn-submit {
   display: block;
   width: 100%;
-  background-color: #FFD43B;
+  background-color: #5e6ad2;
   color: #000000;
   font-weight: 900;
   font-family: inherit;
@@ -181,7 +181,7 @@
   text-transform: uppercase;
   letter-spacing: 2px;
   border: 3px solid #000000;
-  box-shadow: 5px 5px 0 #000000;
+  box-shadow: 0 4px 20px rgba(94, 106, 210, 0.18), 0 0 1px rgba(139, 92, 246, 0.3);
   padding: 20px 24px;
   cursor: pointer;
   border-radius: 2px;
@@ -194,13 +194,13 @@
 .btn-submit:hover,
 .btn-submit:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 7px 7px 0 #000000;
+  box-shadow: 0 4px 20px rgba(94, 106, 210, 0.18), 0 0 1px rgba(139, 92, 246, 0.3);
   outline: none;
 }
 
 .btn-submit:active {
   transform: translateY(1px);
-  box-shadow: 3px 3px 0 #000000;
+  box-shadow: 0 4px 20px rgba(94, 106, 210, 0.18), 0 0 1px rgba(139, 92, 246, 0.3);
 }
 
 .form-submit-group {
@@ -231,10 +231,10 @@
 /* ── Success Message ─────────────────────────────────────────── */
 .success-msg {
   display: none;
-  background-color: #75192D;
-  color: #FFF5E6;
+  background-color: #1e2238;
+  color: #08090f;
   border: 3px solid #000;
-  box-shadow: 6px 6px 0 #000;
+  box-shadow: 0 4px 20px rgba(94, 106, 210, 0.18), 0 0 1px rgba(139, 92, 246, 0.3);
   border-radius: 2px;
   margin-bottom: 48px;
   overflow: hidden;
@@ -256,7 +256,7 @@
   width: 72px;
   height: 72px;
   background-color: #4caf50;
-  color: #fff;
+  color: #111322;
   font-size: 2.5rem;
   font-weight: 900;
   border-radius: 50%;
@@ -268,7 +268,7 @@
 .success-heading {
   font-size: 2rem;
   font-weight: 900;
-  color: #FFD43B;
+  color: #5e6ad2;
   margin: 0 0 12px;
   text-transform: uppercase;
   letter-spacing: -0.01em;
@@ -276,7 +276,7 @@
 
 .success-text {
   font-size: 1rem;
-  color: #FFF5E6;
+  color: #08090f;
   margin: 0 0 32px;
   line-height: 1.6;
   opacity: 0.9;
@@ -289,8 +289,8 @@
 
 /* ── Footer (feedback page variant) ─────────────────────────── */
 .footer {
-  background-color: #75192D;
-  color: #FFF5E6;
+  background-color: #1e2238;
+  color: #08090f;
   padding: 40px 24px;
   border-top: 3px solid #000;
 }
@@ -307,14 +307,14 @@
 .footer-logo {
   font-size: 1.4rem;
   font-weight: 900;
-  color: #FFF5E6;
+  color: #08090f;
   text-decoration: none;
   letter-spacing: -0.01em;
 }
 
 .footer-tagline {
   font-size: 0.85rem;
-  color: #FFF5E6;
+  color: #08090f;
   opacity: 0.75;
   margin: 0;
 }
@@ -329,7 +329,7 @@
 .footer-link {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #FFD43B;
+  color: #5e6ad2;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -341,7 +341,179 @@
 
 .footer-copy {
   font-size: 0.75rem;
-  color: #FFF5E6;
+  color: #08090f;
   opacity: 0.5;
   margin: 8px 0 0;
+}
+
+/* ==========================================================================
+   Linear Midnight Navy Design System — Subpage Overrides
+   ========================================================================== */
+.feedback-page, .discussions-page, main {
+  background: transparent !important;
+}
+
+.feedback-card, .discussion-card, .filter-bar, .search-box, .form-card {
+  background: #151627 !important;
+  border: 1px solid #2B2D45 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28) !important;
+}
+
+input, textarea, select {
+  background: #090A16 !important;
+  color: #F5F5FA !important;
+  border: 1px solid #2B2D45 !important;
+  border-radius: 8px !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #465BB9 !important;
+  box-shadow: 0 0 0 3px rgba(70, 91, 185, 0.25) !important;
+  outline: none;
+}
+
+.filter-pill, .category-pill, .tag, .badge {
+  background: rgba(21, 22, 46, 0.85) !important;
+  color: #A0A0B5 !important;
+  border: 1px solid #2B2D45 !important;
+  border-radius: 999px !important;
+}
+
+.filter-pill.active, .category-pill.active, .upvote-btn.voted {
+  background: linear-gradient(135deg, #465BB9 0%, #6841D5 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(104, 65, 213, 0.5) !important;
+}
+
+/* Subpage Contrast Fixes */
+.breadcrumb, .breadcrumb *, .page-header h1, .page-header p,
+.feedback-header h1, .feedback-header p, .discussions-header h1, .discussions-header p {
+  color: #F5F5FA !important;
+}
+.page-header p, .feedback-header p, .discussions-header p, .privacy-note, .form-hint, .char-count {
+  color: #A0A0B5 !important;
+}
+label, .form-label, .sort-label {
+  color: #F5F5FA !important;
+}
+.btn-submit, button[type="submit"] {
+  background: linear-gradient(135deg, #465BB9 0%, #6841D5 100%) !important;
+  color: #FFFFFF !important;
+}
+.sort-btn, .filter-pill, .category-pill {
+  color: #A0A0B5 !important;
+  background: #151627 !important;
+  border: 1px solid #2B2D45 !important;
+}
+.sort-btn.active, .filter-pill.active, .category-pill.active {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #465BB9 0%, #6841D5 100%) !important;
+}
+.discussion-meta, .discussion-author, .card-meta, .status-badge, .category-badge {
+  color: #A0A0B5 !important;
+}
+.footer-tagline, .footer-copy, .footer-bottom, footer p {
+  color: #A0A0B5 !important;
+}
+
+/* ==========================================================================
+   Phase 2 Feedback Page — Linear Design System
+   ========================================================================== */
+.feedback-page, .feedback-main, main {
+  padding-top: 0 !important;
+  font-family: var(--cv-font-sans, "Inter", sans-serif);
+}
+
+.feedback-title .title-light {
+  color: #F5F5FA !important;
+}
+
+.feedback-title .title-gradient {
+  background: linear-gradient(110deg, #929CFF 0%, #7360E8 45%, #E0E7FF 55%, #7360E8 100%) !important;
+  background-size: 220% auto !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  animation: textLightSweep 6s ease-in-out infinite;
+}
+
+.feedback-subtitle, .feedback-header p {
+  color: #B4BDD8 !important;
+}
+
+.form-card, .feedback-form-card {
+  background: #171A2C !important;
+  border: 1px solid #343B57 !important;
+  border-radius: 14px !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #7E87A3 !important;
+}
+
+.privacy-note, .form-hint, .char-count {
+  color: #B4BDD8 !important;
+}
+
+/* Large Bold Display Heading & Interactive Category Cards */
+.feedback-title {
+  font-size: clamp(3.25rem, 6vw, 4.5rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 1rem !important;
+}
+
+.form-select {
+  display: none !important;
+}
+
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.category-select-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  background: #0D0E1B;
+  border: 1px solid #343B57;
+  border-radius: 12px;
+  color: #B4BDD8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.category-select-card:hover {
+  transform: translateY(-2px);
+  border-color: #505FC7;
+  color: #F5F5FA;
+  box-shadow: 0 6px 20px rgba(37, 32, 77, 0.45);
+}
+
+.category-select-card.selected {
+  background: rgba(80, 95, 199, 0.18);
+  border-color: #929CFF;
+  color: #F5F5FA;
+  box-shadow: 0 0 0 1px #929CFF, 0 8px 24px rgba(80, 95, 199, 0.3);
+}
+
+.category-select-card svg {
+  color: #929CFF;
+}
+
+.hamburger-line, .hamburger span {
+  background-color: #F5F5FA !important;
+}
+.privacy-note, .form-privacy, .feedback-privacy, .form-footer p, .privacy-text {
+  color: #B4BDD8 !important;
 }
