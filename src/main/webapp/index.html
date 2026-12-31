@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="CampusVoice — A platform for students to speak up, share ideas, and make campus life better. Anonymously." />
   <title>CampusVoice — Your Campus. Your Voice. Your Change.</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="css/responsive.css?v=2" />
+  <link rel="stylesheet" href="css/galaxy.css?v=1" />
+  <link rel="stylesheet" href="css/home3d.css?v=1" />
 </head>
-<body>
+<body class="home-3d">
+
+  <!-- Cinematic Intro Overlay -->
+  <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+    <div class="intro-ring"></div>
+    <div class="intro-logo">campusvoice<span>.</span></div>
+  </div>
 
   <!-- ═══════════════════════════════════════
        NAVBAR
@@ -18,7 +26,8 @@
 
       <!-- Logo -->
       <a href="index.html" class="nav-logo" aria-label="CampusVoice home">
-        campusvoice<span class="dot">.</span>
+        <svg class="brand-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#cv-brand-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="cv-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#465BB9"/><stop offset="100%" stop-color="#6841D5"/></linearGradient></defs><path d="M12 3v18"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M4 11v2"/><path d="M20 11v2"/></svg>
+        <span>campusvoice<span class="dot">.</span></span>
       </a>
 
       <!-- Desktop nav links -->
@@ -34,7 +43,7 @@
 
       <!-- CTA button -->
       <a href="feedback.html" class="btn btn-nav" aria-label="Raise your voice — go to feedback page">
-        RAISE YOUR VOICE ↗
+        Make Your Voice Heard
       </a>
 
       <!-- Hamburger (mobile) -->
@@ -55,7 +64,7 @@
         <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
         <li>
           <a href="feedback.html" class="btn btn-nav mobile-cta" aria-label="Raise your voice — go to feedback page">
-            RAISE YOUR VOICE ↗
+            Make Your Voice Heard
           </a>
         </li>
       </ul>
@@ -65,46 +74,97 @@
   <main>
 
     <!-- ═══════════════════════════════════════
-         HERO SECTION
+         HERO SECTION — 3D INTERACTIVE CAMPUS
     ═══════════════════════════════════════ -->
-    <section class="hero" aria-label="Hero — CampusVoice introduction">
-      <div class="hero-inner">
+    <section class="campus-hero" aria-label="Hero — CampusVoice 3D Campus">
+      <canvas id="campus3d-canvas" aria-hidden="true"></canvas>
+      <div id="campus-webgl-fallback" class="campus-webgl-fallback" aria-hidden="true"></div>
+      <div id="campus-labels-layer" aria-hidden="false"></div>
 
-        <!-- Left: Text content -->
-        <div class="hero-content">
-          <p class="hero-eyebrow">BUILT BY STUDENTS. FOR STUDENTS.</p>
-
-          <h1 class="hero-headline">
-            <span class="line-cream">YOUR CAMPUS.</span>
-            <span class="line-yellow">YOUR VOICE.</span>
-            <span class="line-cream">YOUR CHANGE.</span>
+      <div class="campus-hero-ui">
+        <div class="campus-hero-copy">
+          <p class="hero-eyebrow-3d">Powered by students. Driven by change.</p>
+          <h1 class="hero-headline-3d">
+            SPEAK FREELY.<br>
+            <span class="accent-neon">STAND TOGETHER.</span><br>
+            SHAPE TOMORROW.
           </h1>
-
-          <p class="hero-sub">
-            A space to speak up, share ideas and make campus life better.<br>
-            No names. No hesitation. Just meaningful conversations.
+          <p class="hero-desc-3d">
+            A next-generation platform for students to share feedback, join discussions and drive real change in their campus.
           </p>
+          <div class="hero-cta-row">
+            <a href="feedback.html" class="btn-neon-primary">Make Your Voice Heard</a>
+            <a href="discussions.html" class="btn-neon-outline">Join the Conversation</a>
+          </div>
 
-          <div class="hero-actions">
-            <a href="feedback.html" class="btn btn-primary" aria-label="Raise your voice — go to feedback page">
-              RAISE YOUR VOICE ↗
-            </a>
-            <a href="discussions.html" class="btn btn-outline" aria-label="Explore ongoing campus discussions">
-              EXPLORE DISCUSSIONS
-            </a>
+          <div class="campus-hud-bar" role="group" aria-label="Focus campus building">
+            <button type="button" class="building-chip active" data-building="all">All Campus</button>
+            <button type="button" class="building-chip" data-building="hostel">Hostel</button>
+            <button type="button" class="building-chip" data-building="mess">Mess</button>
+            <button type="button" class="building-chip" data-building="academics">Academics</button>
+            <button type="button" class="building-chip" data-building="wifi">Wi-Fi</button>
+            <button type="button" class="building-chip" data-building="facilities">Campus Facilities</button>
+            <button type="button" class="building-chip" data-building="placement">Placement</button>
           </div>
         </div>
 
-        <!-- Right: Speech bubbles -->
-        <div class="hero-bubbles" aria-hidden="true">
-          <div class="bubble bubble-cream">
-            <p class="bubble-text">Better facilities.<br>Better campus.</p>
+        <aside class="live-feed-panel" aria-label="Live Campus Feed">
+          <div class="live-feed-header">
+            <h2 class="live-feed-title"><span class="live-dot" aria-hidden="true"></span> Live Campus Feed</h2>
+            <a href="discussions.html" style="font-size:0.78rem; color:#22d3ee; text-decoration:none;">View all ↗</a>
           </div>
-          <div class="bubble bubble-yellow">
-            <p class="bubble-text">Every voice<br>matters.</p>
+          <div id="live-feed-list" class="live-feed-list">
+            <div class="live-feed-item"><p class="lfi-title">Loading live campus voices...</p></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         THREE-STEP STORY SECTION
+    ═══════════════════════════════════════ -->
+    <section id="how-it-works" class="cv-section" aria-label="How CampusVoice works">
+      <h2 class="cv-section-heading">How Your Voice Drives Change</h2>
+      <p class="cv-section-sub">Three simple steps from anonymous thought to campus-wide action.</p>
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="story-num">01 — SPEAK FREELY</div>
+          <h3>Share your thoughts anonymously.</h3>
+          <p>Post honest feedback about hostels, mess, academics, Wi-Fi, or placements without fear.</p>
+        </article>
+        <article class="story-card">
+          <div class="story-num">02 — AMPLIFY TOGETHER</div>
+          <h3>See what other students think.</h3>
+          <p>Explore live campus feedback, upvote shared concerns, and surface what matters most.</p>
+        </article>
+        <article class="story-card">
+          <div class="story-num">03 — DRIVE CHANGE</div>
+          <h3>Help build a better campus.</h3>
+          <p>Turn collective student voices into visible priorities for campus leadership.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         VOICE POP MINI-GAME
+    ═══════════════════════════════════════ -->
+    <section class="cv-section" aria-label="Voice Pop Mini-Game">
+      <div class="voicepop-shell">
+        <div class="voicepop-hud">
+          <div>
+            <h2 style="margin:0 0 0.25rem; font-size:1.5rem;">Voice Pop</h2>
+            <p style="margin:0; color:#94a3b8; font-size:0.92rem;">A 30-second mini-game. Catch the voices!</p>
+          </div>
+          <div class="voicepop-stats">
+            <span>Score: <strong id="vp-score">0</strong></span>
+            <span>Time: <strong id="vp-time">30s</strong></span>
+            <span>Best: <strong id="vp-best">0</strong></span>
+            <button type="button" id="vp-start-btn" class="btn-neon-primary" style="padding:0.55rem 1.1rem;">Play</button>
           </div>
         </div>
-
+        <div id="voicepop-arena" class="voicepop-arena">
+          <div class="voicepop-mascot" aria-hidden="true">🤖</div>
+        </div>
       </div>
     </section>
 
@@ -116,21 +176,21 @@
 
         <div class="step-item">
           <span class="step-number">01</span>
-          <span class="step-label">Speak up</span>
+          <span class="step-label">Speak freely</span>
         </div>
 
         <div class="step-divider" aria-hidden="true">/</div>
 
         <div class="step-item">
           <span class="step-number">02</span>
-          <span class="step-label">Stand together</span>
+          <span class="step-label">Amplify together</span>
         </div>
 
         <div class="step-divider" aria-hidden="true">/</div>
 
         <div class="step-item">
           <span class="step-number">03</span>
-          <span class="step-label">See change</span>
+          <span class="step-label">Drive change</span>
         </div>
 
       </div>
@@ -198,45 +258,64 @@
           <p class="section-subtitle">Pick a topic and dive into the conversation.</p>
         </header>
 
+        <!-- 3D Orbital Category Visualization -->
+        <div class="orbital-stage" aria-hidden="true">
+          <div class="orbital-ring orbital-ring-outer"></div>
+          <div class="orbital-ring orbital-ring-inner"></div>
+          <div class="orbital-core">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B9CE8" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M4 11v2"/><path d="M20 11v2"/></svg>
+            <span>CampusVoice</span>
+          </div>
+          <div class="orbital-track">
+            <div class="orbital-node" style="--i:0" title="Hostel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+            <div class="orbital-node" style="--i:1" title="Mess Food"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/></svg></div>
+            <div class="orbital-node" style="--i:2" title="Academics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+            <div class="orbital-node" style="--i:3" title="Wi-Fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/></svg></div>
+            <div class="orbital-node" style="--i:4" title="Campus Facilities"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" x2="21" y1="22" y2="22"/><polygon points="12 2 20 7 4 7"/></svg></div>
+            <div class="orbital-node" style="--i:5" title="Placement"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+            <div class="orbital-node" style="--i:6" title="Suggestions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/></svg></div>
+          </div>
+        </div>
+
         <div class="categories-grid">
 
           <a href="discussions.html?category=hostel" class="category-card" aria-label="Browse Hostel discussions">
-            <span class="category-icon" aria-hidden="true">🏠</span>
+            <span class="category-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
             <span class="category-name">Hostel</span>
           </a>
 
           <a href="discussions.html?category=mess-food" class="category-card" aria-label="Browse Mess Food discussions">
-            <span class="category-icon" aria-hidden="true">🍽️</span>
+            <span class="category-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
             <span class="category-name">Mess Food</span>
           </a>
 
           <a href="discussions.html?category=academics" class="category-card" aria-label="Browse Academics discussions">
-            <span class="category-icon" aria-hidden="true">📚</span>
+            <span class="category-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
             <span class="category-name">Academics</span>
           </a>
 
           <a href="discussions.html?category=wifi" class="category-card" aria-label="Browse Wi-Fi discussions">
-            <span class="category-icon" aria-hidden="true">📶</span>
+            <span class="category-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg></span>
             <span class="category-name">Wi-Fi</span>
           </a>
 
           <a href="discussions.html?category=campus-facilities" class="category-card" aria-label="Browse Campus Facilities discussions">
-            <span class="category-icon" aria-hidden="true">🏛️</span>
+            <span class="category-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
             <span class="category-name">Campus Facilities</span>
           </a>
 
           <a href="discussions.html?category=placement" class="category-card" aria-label="Browse Placement discussions">
-            <span class="category-icon" aria-hidden="true">💼</span>
+            <span class="category-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
             <span class="category-name">Placement</span>
           </a>
 
           <a href="discussions.html?category=suggestions" class="category-card" aria-label="Browse Suggestions discussions">
-            <span class="category-icon" aria-hidden="true">💡</span>
+            <span class="category-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>
             <span class="category-name">Suggestions</span>
           </a>
 
           <a href="discussions.html?category=other" class="category-card" aria-label="Browse Other discussions">
-            <span class="category-icon" aria-hidden="true">📌</span>
+            <span class="category-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg></span>
             <span class="category-name">Other</span>
           </a>
 
@@ -495,9 +574,32 @@
     </div>
   </footer>
 
+  <!-- Feedback Detail Modal -->
+  <div id="feedback-detail-modal" class="cv-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="cv-modal-card">
+      <button type="button" id="modal-close-btn" class="cv-modal-close" aria-label="Close modal">&times;</button>
+      <p id="modal-cat" style="color:#22d3ee; font-size:0.8rem; font-weight:700; text-transform:uppercase; margin:0 0 0.4rem;"></p>
+      <h3 id="modal-title" style="margin:0 0 0.75rem; font-size:1.3rem;"></h3>
+      <p id="modal-desc" style="color:#cbd5e1; line-height:1.6; margin:0 0 1.25rem;"></p>
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span style="color:#94a3b8; font-size:0.9rem;">Votes: <strong id="modal-votes" style="color:#f8fafc;">0</strong></span>
+        <button type="button" id="modal-upvote-btn" class="btn-neon-primary" style="padding:0.55rem 1.15rem;">▲ Upvote</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="js/api.js"></script>
-  <script src="js/main.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js?v=2"></script>
+  <script src="js/galaxy.js?v=1"></script>
+  <script src="js/campus3d.js?v=1"></script>
 
+  <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause decorative animations" title="Pause decorative animations">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+    <span>Pause Motion</span>
+  </button>
 </body>
 </html>

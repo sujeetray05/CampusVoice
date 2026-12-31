@@ -165,3 +165,17 @@
   }
 
 })();
+
+document.addEventListener("DOMContentLoaded", function () {
+  var grid = document.getElementById("categoryCardsGrid");
+  var select = document.getElementById("feedbackCategory");
+  if (!grid || !select) return;
+  grid.querySelectorAll(".category-select-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      grid.querySelectorAll(".category-select-card").forEach(function (c) { c.classList.remove("selected"); });
+      card.classList.add("selected");
+      select.value = card.getAttribute("data-value");
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+});

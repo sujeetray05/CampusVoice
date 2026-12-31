@@ -633,7 +633,7 @@
   body {
     font-size: 12pt;
     color: #000;
-    background: #fff;
+    background: #111322;
   }
 
   .hero {
@@ -702,7 +702,7 @@
     top: 72px;
     left: 0;
     right: 0;
-    background: var(--color-yellow, #FFD43B);
+    background: var(--color-yellow, #5e6ad2);
     border-bottom: 3px solid var(--color-black, #171717);
     flex-direction: column;
     align-items: flex-start;

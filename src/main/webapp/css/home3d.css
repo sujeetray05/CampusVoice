@@ -1,0 +1,639 @@
+/* ==========================================================================
+   CampusVoice 2.0 — Cinematic 3D Home Page Styles
+   Deep Midnight Navy + Electric Cyan / Violet Neon + Glassmorphism
+   ========================================================================== */
+
+:root {
+  --cv-navy-950: #040714;
+  --cv-navy-900: #070b1e;
+  --cv-navy-800: #0d1430;
+  --cv-cyan: #22d3ee;
+  --cv-blue: #3b82f6;
+  --cv-violet: #8b5cf6;
+  --cv-purple: #a855f7;
+  --cv-glass-bg: rgba(10, 17, 42, 0.58);
+  --cv-glass-border: rgba(96, 165, 250, 0.28);
+  --cv-text-primary: #f8fafc;
+  --cv-text-muted: #94a3b8;
+}
+
+body.home-3d {
+  background: var(--cv-navy-950);
+  color: var(--cv-text-primary);
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ── Transparent Futuristic Navbar ── */
+.home-3d .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(4, 7, 20, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.home-3d .navbar.scrolled {
+  background: rgba(4, 7, 20, 0.85);
+  border-bottom-color: rgba(139, 92, 246, 0.3);
+}
+
+/* ── Hero 3D Canvas & Intro Overlay ── */
+.campus-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 50% 45%, #0e1738 0%, #050816 65%, #02040c 100%);
+}
+
+#campus3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.campus-webgl-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.16), transparent 45%),
+    radial-gradient(circle at 75% 65%, rgba(139, 92, 246, 0.22), transparent 50%),
+    linear-gradient(180deg, #050816 0%, #0b1128 100%);
+}
+
+/* Intro Energy Ring + Logo Reveal */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #030612;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+}
+
+.intro-overlay.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-ring {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#030612, #030612) padding-box,
+    conic-gradient(from 0deg, #22d3ee, #3b82f6, #8b5cf6, #22d3ee) border-box;
+  box-shadow: 0 0 45px rgba(56, 189, 248, 0.45), inset 0 0 30px rgba(139, 92, 246, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: introSpin 2.4s linear infinite;
+}
+
+.intro-logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  margin-top: 1.25rem;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introLogoIn 0.8s ease forwards 0.35s;
+}
+
+.intro-logo span {
+  color: var(--cv-cyan);
+}
+
+@keyframes introSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes introLogoIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Hero Foreground Content ── */
+.campus-hero-ui {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 6.5rem 2rem 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 380px);
+  gap: 2rem;
+  align-items: center;
+  pointer-events: none;
+}
+
+.campus-hero-copy {
+  pointer-events: auto;
+  max-width: 640px;
+}
+
+.hero-eyebrow-3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  color: var(--cv-cyan);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  backdrop-filter: blur(8px);
+}
+
+.hero-headline-3d {
+  font-size: clamp(2.4rem, 5.2vw, 4.35rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+  text-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
+}
+
+.hero-headline-3d .accent-neon {
+  background: linear-gradient(90deg, #22d3ee 0%, #60a5fa 45%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-desc-3d {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 540px;
+  margin: 0 0 2rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-neon-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.65rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #030712;
+  background: linear-gradient(135deg, #22d3ee 0%, #60a5fa 55%, #a855f7 100%);
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.42);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-neon-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 38px rgba(139, 92, 246, 0.65);
+}
+
+.btn-neon-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.65rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.btn-neon-outline:hover {
+  border-color: var(--cv-cyan);
+  background: rgba(34, 211, 238, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ── Campus Building Controls & Floating Labels ── */
+.campus-hud-bar {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.building-chip {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  background: rgba(8, 13, 34, 0.72);
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.22s ease;
+}
+
+.building-chip:hover,
+.building-chip.active {
+  color: #ffffff;
+  border-color: var(--cv-cyan);
+  background: rgba(34, 211, 238, 0.18);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.32);
+}
+
+/* 3D Projected Labels & Floating Bubbles Layer */
+#campus-labels-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.campus-3d-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(6, 11, 30, 0.78);
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  color: #e0f2fe;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.3);
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campus-3d-label:hover,
+.campus-3d-label.active {
+  border-color: #a855f7;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.65);
+  transform: translate(-50%, -108%) scale(1.06);
+}
+
+.floating-feedback-bubble {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 230px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(10, 18, 44, 0.72);
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.2);
+  color: #f8fafc;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.floating-feedback-bubble:hover {
+  border-color: var(--cv-cyan);
+  transform: translate(-50%, -54%) scale(1.03);
+}
+
+.ffb-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--cv-cyan);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.ffb-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 0.45rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ffb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--cv-text-muted);
+}
+
+/* ── Live Campus Feed Panel (Right Side) ── */
+.live-feed-panel {
+  pointer-events: auto;
+  background: var(--cv-glass-bg);
+  border: 1px solid var(--cv-glass-border);
+  border-radius: 18px;
+  padding: 1.25rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(59, 130, 246, 0.16);
+  max-height: 490px;
+  display: flex;
+  flex-direction: column;
+}
+
+.live-feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.live-feed-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 12px #22d3ee;
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+.live-feed-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-right: 0.25rem;
+}
+
+.live-feed-item {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.live-feed-item:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(30, 41, 59, 0.75);
+}
+
+.lfi-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--cv-cyan);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.lfi-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin: 0 0 0.4rem;
+}
+
+.lfi-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--cv-text-muted);
+}
+
+/* ── Three-Step Story & Voice Pop Sections ── */
+.cv-section {
+  position: relative;
+  padding: 5.5rem 2rem;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.cv-section-heading {
+  text-align: center;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  margin: 0 0 0.75rem;
+}
+
+.cv-section-sub {
+  text-align: center;
+  color: var(--cv-text-muted);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.story-card {
+  background: rgba(11, 18, 42, 0.65);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  border-radius: 18px;
+  padding: 2rem;
+  backdrop-filter: blur(12px);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cv-cyan);
+}
+
+.story-num {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--cv-cyan);
+  letter-spacing: 0.12em;
+  margin-bottom: 0.75rem;
+}
+
+.story-card h3 {
+  font-size: 1.3rem;
+  margin: 0 0 0.6rem;
+}
+
+.story-card p {
+  color: var(--cv-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Voice Pop Mini-Game ── */
+.voicepop-shell {
+  background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.2), rgba(10, 16, 38, 0.85));
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 22px;
+  padding: 2rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.voicepop-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.voicepop-stats {
+  display: flex;
+  gap: 1.25rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.voicepop-arena {
+  position: relative;
+  height: 300px;
+  border-radius: 16px;
+  background: rgba(4, 7, 20, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  overflow: hidden;
+}
+
+.voicepop-mascot {
+  position: absolute;
+  bottom: 14px;
+  left: 20px;
+  font-size: 2rem;
+  user-select: none;
+  filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.65));
+  pointer-events: none;
+}
+
+.vp-bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.85), rgba(139, 92, 246, 0.78));
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.5);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.vp-bubble:hover {
+  transform: scale(1.1);
+}
+
+/* ── Feedback Detail Modal ── */
+.cv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(2, 5, 16, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.cv-modal.open {
+  display: flex;
+}
+
+.cv-modal-card {
+  width: 100%;
+  max-width: 520px;
+  background: #0b122b;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+.cv-modal-close {
+  float: right;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .campus-hero-ui {
+    grid-template-columns: 1fr;
+    padding-top: 5.5rem;
+  }
+  .live-feed-panel {
+    max-height: 320px;
+  }
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .campus-hero-ui {
+    padding: 5rem 1.1rem 2rem;
+  }
+  .floating-feedback-bubble {
+    width: 180px;
+    padding: 0.6rem;
+  }
+}
+
+/* ── Reduced Motion Accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  .intro-ring,
+  .live-dot {
+    animation: none !important;
+  }
+}
+
+body.reduce-motion .intro-ring,
+body.reduce-motion .live-dot {
+  animation: none !important;
+}

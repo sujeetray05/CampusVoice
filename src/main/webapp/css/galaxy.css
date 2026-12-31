@@ -1,0 +1,124 @@
+/* ==========================================================================
+   CampusVoice — Galaxy Animated Background & Glassmorphism
+   Dark black & deep-purple palette with WebGL fallback & reduced-motion support
+   ========================================================================== */
+
+#galaxy-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Static fallback if WebGL is unavailable or reduced motion is enabled */
+  background-color: #05050a;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 20, 110, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 45% at 85% 30%, rgba(88, 28, 135, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 15% 75%, rgba(76, 29, 149, 0.24) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(18, 10, 36, 0.9) 0%, #05050a 100%);
+}
+
+#galaxy-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ensure page content sits above the fixed galaxy background */
+html,
+body {
+  background-color: #05050a !important;
+  background-image: none !important;
+  color: #f5f5fa !important;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+}
+
+main,
+.hero,
+.section,
+.discussions-page,
+.feedback-form-container,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep navbar above all content */
+.navbar {
+  z-index: 1000 !important;
+  background: rgba(8, 7, 18, 0.65) !important;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(147, 112, 219, 0.22) !important;
+}
+
+.mobile-menu {
+  background: rgba(10, 8, 24, 0.92) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Subtle glassmorphism for cards, forms, and interactive containers */
+.card,
+.hiw-card,
+.category-card,
+.stat-card,
+.faq-item,
+.feedback-form,
+.feedback-card,
+.discussion-card,
+.empty-state,
+.success-msg {
+  background: rgba(16, 13, 34, 0.58) !important;
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border-color: rgba(147, 112, 219, 0.25) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.form-input,
+.form-textarea,
+.form-select,
+.search-input,
+.filter-select {
+  background: rgba(12, 10, 26, 0.72) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(147, 112, 219, 0.28) !important;
+  color: #f5f5fa !important;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus,
+.search-input:focus,
+.filter-select:focus {
+  border-color: rgba(167, 139, 250, 0.75) !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22) !important;
+}
+
+.footer {
+  background: rgba(7, 6, 16, 0.72) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(147, 112, 219, 0.2) !important;
+}
+
+/* Transparent hero sections so the galaxy shines through */
+.hero,
+.discussions-header,
+.discussions-controls {
+  background: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #galaxy-bg canvas {
+    opacity: 0.85;
+  }
+}
